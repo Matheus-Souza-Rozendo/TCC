@@ -1,3 +1,11 @@
+\newpage
+% ---
+% Dedicatória
+% ---
+% ---
+
+\newpage
+
 % ----------------------------------------------------------
 \chapter{Introdução}\label{cap:introducao}
 % ----------------------------------------------------------
@@ -5,40 +13,42 @@
 
 \section{Justificativa}
 
-O agronegócio é um dos pilares da economia brasileira e tem papel estratégico no desenvolvimento nacional. Entretanto, a eficiência do setor é comprometida pelas perdas na cadeia logística de produtos perecíveis. No mundo, a \textcite{FAO2011} estima que cerca de um terço dos alimentos produzidos para consumo humano é perdido, e as frutas e legumes estão entre os produtos mais afetados. No Brasil, levantamentos em centros de abastecimento, como o de \textcite{ciagro2020} na Ceasa de Juazeiro-BA, registram perdas associadas, entre outros fatores, ao manejo inadequado pós-colheita.
+O agronegócio tem grande relevância para a economia brasileira, mas a eficiência do setor ainda é bastante afetada pelas perdas ao longo das etapas de transporte e armazenamento de alimentos perecíveis. No cenário mundial, a \textcite{FAO2011} estima que cerca de um terço dos alimentos produzidos para consumo humano seja perdido, sendo as frutas e os legumes alguns dos produtos mais afetados. No Brasil, levantamentos realizados em centros de abastecimento, como o estudo de \textcite{ciagro2020} na CEASA de Juazeiro-BA, apontam perdas significativas ligadas principalmente ao manejo inadequado na pós-colheita.
 
-Esse cenário gera um grande impacto econômico. O transporte de frutas como o tomate-cereja sem uma triagem adequada movimenta mercadorias que serão descartadas. Isso eleva os gastos com frete, embalagens e mão de obra, reduz o lucro do produtor e a competitividade do setor. A classificação na origem, por defeito e por maturação, ataca esse problema.
+Esse desperdício gera um impacto econômico direto. Transportar frutas como o tomate-cereja sem uma triagem prévia faz com que frutos impróprios ocupem espaço e sejam descartados apenas no destino, elevando os gastos com frete, embalagens e mão de obra, além de reduzir o lucro do produtor. Realizar a classificação ainda na origem, separando os frutos por estágio de maturação e presença de defeitos, ajuda a evitar esse problema.
 
-Os sistemas de visão computacional vêm substituindo a classificação manual de alimentos \cite{brosnan2004,cubero2011}. Porém as soluções industriais têm custo elevado para pequenos e médios produtores. Por outro lado, câmeras de telefones celulares, computadores pessoais e redes neurais pré-treinadas de uso livre tornaram acessíveis os componentes de um sistema de visão. Este trabalho investiga se esses componentes de baixo custo permitem classificar tomates-cereja com desempenho útil. O tomate-cereja foi escolhido como primeira cultura, por ser um fruto pequeno, de alto valor e classificado por cor, tamanho e defeitos.
+Os sistemas de visão computacional vêm substituindo cada vez mais a classificação manual de alimentos \cite{brosnan2004,cubero2011}. Porém, as soluções comerciais disponíveis na indústria têm um custo elevado para pequenos e médios produtores. Por outro lado, a popularização de câmeras de smartphones, computadores pessoais e redes neurais pré-treinadas de código aberto tornou muito mais acessível o desenvolvimento de sistemas de visão. Este trabalho investiga se esses componentes de baixo custo permitem classificar tomates-cereja com bom desempenho prático. O tomate-cereja foi escolhido como objeto de estudo por ser um fruto pequeno, de alto valor agregado e avaliado comercialmente por cor, tamanho e defeitos.
+
 
 % ----------------------------------------------------------
 \section{Objetivos}
 % ----------------------------------------------------------
 
-Nesta seção, apresentam-se o objetivo geral e os objetivos específicos no desenvolvimento deste trabalho.
+Nesta seção são apresentados o objetivo geral e os objetivos específicos deste trabalho.
 
 \subsection{Objetivo Geral}
 
-Desenvolver e avaliar um protótipo de bancada de inspeção óptica de baixo custo que classifique tomates-cereja quanto ao estado de maturação e à presença de defeitos e que meça o seu tamanho, como prova de conceito para a automação da triagem voltada a pequenos e médios produtores rurais.
+Desenvolver e avaliar um protótipo de bancada de visão computacional de baixo custo para classificar tomates-cereja quanto ao estágio de maturação e à presença de defeitos, além de medir seu tamanho, servindo como prova de conceito para a automação da triagem voltada a pequenos e médios produtores rurais.
 
 \subsection{Objetivos Específicos}
 
 \begin{itemize}
-	\item Montar uma bancada de aquisição com câmera fixa, iluminação controlada e fundo escuro, com calibração de branco e calibração métrica por padrão de xadrez;
-	\item Implementar a segmentação dos frutos por limiarização de Otsu
-	\item Medir, para cada tomate, comprimento, largura e a circularidade;
-	\item Classificar o estado de maturação a partir da proporção de cores na superfície do fruto, usando uma tabela de consulta (\textit{Look-Up Table}, LUT) gerada por uma rede neural \textit{Multilayer Perceptron} (MLP) treinada com \textit{pixels} agrupados no espaço CIE L*a*b*;
-	\item Construir um conjunto de dados próprio, de tomates sadios e com defeitos visíveis.
-	\item Usar a tecnica de aprendizagem por transferência no modelo convolucional ResNet-18 para distinguir frutos sadios de frutos com defeito;
-	\item Cria uma interface grafica (IHM) que exiba o resultado da inspeção em tempo real, indique o destino de cada fruto e registre as inspeções para uma analise posterior;
-	\item Avaliar o desempenho do sistema em um lote de teste formado por tomates não utilizados no treinamento e comparar com os critérios de aceitação definidos no \autoref{cap:metodos}, além de medir o tempo de processamento por fruto.
+	\item Montar uma bancada de captura de imagens com câmera fixa, iluminação controlada e fundo escuro, realizando o balanço de branco e a calibração métrica com padrão de xadrez;
+	\item Implementar a segmentação dos frutos por meio da limiarização de Otsu;
+	\item Medir o comprimento, a largura e a circularidade de cada tomate;
+	\item Classificar o estágio de maturação a partir da proporção de cores na superfície do fruto, utilizando uma tabela de consulta (\textit{Look-Up Table}, LUT) gerada por uma rede neural \textit{Multilayer Perceptron} (MLP) treinada com pixels agrupados no espaço CIE L*a*b*;
+	\item Construir um conjunto de dados próprio contendo imagens de tomates sadios e com defeitos visíveis;
+	\item Aplicar a técnica de transferência de aprendizado na arquitetura convolucional ResNet-18 para distinguir frutos sadios de frutos com defeito;
+	\item Desenvolver uma interface gráfica que exiba o resultado da inspeção de forma imediata após a captura, indique o destino de cada fruto e registre os dados para análise posterior;
+	\item Avaliar o desempenho do sistema em um lote de teste independente (com frutos não utilizados no treino) e comparar os resultados com as metas definidas no \autoref{cap:metodos}, além de medir o tempo de processamento por fruto.
 \end{itemize}
 
 % ----------------------------------------------------------
 \section{Estrutura do Trabalho}
 % ----------------------------------------------------------
 
-O \autoref{cap:revisao} apresenta a revisão bibliográfica, mostrando a classificação comercial do tomate, os fundamentos de visão computacional, a classificação de cor por tabela de consulta, as redes neurais convolucionais, a avaliação de classificadores com poucos dados e os trabalhos relacionados. 
+Além desta introdução, o restante do trabalho está organizado em quatro capítulos. O Capítulo 2 apresenta a revisão bibliográfica, abordando a classificação comercial do tomate, os fundamentos de visão computacional, a classificação de cor por tabela de consulta, as redes neurais convolucionais, a avaliação de classificadores com poucos dados.
 
-O \autoref{cap:metodos} descreve a bancada, as calibrações, os conjuntos de dados, o treinamento da LUT e da CNN, a interface de operação e o protocolo de avaliação. O \autoref{cap:resultados} apresenta e discute os resultados, e o \autoref{cap:conclusao} traz as conclusões e as sugestões de trabalhos futuros.
+O Capítulo 3 descreve a bancada experimental, as calibrações, a montagem dos conjuntos de dados, o treinamento da LUT e da CNN, a interface gráfica do sistema e a metodologia de avaliação. Por fim, o Capítulo 4 apresenta e discute os resultados obtidos, e o Capítulo 5 traz as conclusões e as sugestões para trabalhos futuros.
+
 

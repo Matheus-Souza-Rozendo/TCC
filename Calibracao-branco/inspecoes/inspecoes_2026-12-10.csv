@@ -1,0 +1,8 @@
+﻿data_hora;classificacao;tomate;destino;maturacao;pct_colorido;pct_vermelho;defeito;prob_defeito;diametro_mm;comprimento_mm;largura_mm;circularidade
+2026-12-10T09:40:37;1;1;Maduro;maduro;100,0;71,9;sadio;0,001;30,27;38,88;23,05;0,775
+2026-12-10T09:40:40;2;1;Maduro;maduro;100,0;73,5;sadio;0,001;30,43;39,80;22,76;0,775
+2026-12-10T09:40:43;3;1;Maduro;maduro;100,0;73,0;sadio;0,001;30,31;39,45;23,05;0,770
+2026-12-10T09:40:51;4;1;Maduro;maduro;100,0;72,6;sadio;0,001;30,35;39,16;23,05;0,778
+2026-12-10T09:42:33;6;1;Descarte;maduro;100,0;97,1;com defeito;0,886;21,77;23,02;21,08;0,702
+2026-12-10T09:42:33;6;2;Maduro;maduro;99,9;63,3;sadio;0,001;29,30;36,20;23,89;0,827
+2026-12-10T09:42:33;6;3;Descarte;intermediario;46,5;0,4;com defeito;0,605;26,17;35,80;21,12;0,660

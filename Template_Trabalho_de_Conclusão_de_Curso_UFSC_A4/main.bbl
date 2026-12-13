@@ -58,49 +58,6 @@
       \field{pages}{1027\bibrangedash 1035}
       \range{pages}{9}
     \endentry
-    \entry{blasco2003}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=6d34c68c797f2d3a4f38f85ba69f2770}{%
-           family={Blasco},
-           familyi={B\bibinitperiod},
-           given={José},
-           giveni={J\bibinitperiod}}}%
-        {{hash=f4ca8a579e2d61f210f63b2eef829364}{%
-           family={Aleixos},
-           familyi={A\bibinitperiod},
-           given={Nuria},
-           giveni={N\bibinitperiod}}}%
-        {{hash=7aff9371c063482f12133e5516a1359a}{%
-           family={Moltó},
-           familyi={M\bibinitperiod},
-           given={Enrique},
-           giveni={E\bibinitperiod}}}%
-      }
-      \strng{namehash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{fullhash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{fullhashraw}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{bibnamehash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{authorbibnamehash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{authornamehash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{authorfullhash}{c9faabd5a792e9fb82ae377924f83e35}
-      \strng{authorfullhashraw}{c9faabd5a792e9fb82ae377924f83e35}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Biosystems Engineering}
-      \field{number}{4}
-      \field{title}{Machine vision system for automatic quality grading of fruit}
-      \field{volume}{85}
-      \field{year}{2003}
-      \field{pages}{415\bibrangedash 423}
-      \range{pages}{9}
-      \verb{doi}
-      \verb 10.1016/S1537-5110(03)00088-6
-      \endverb
-    \endentry
     \entry{brodersen2010}{inproceedings}{}{}
       \name{author}{4}{}{%
         {{hash=5d7229936656479f8afa67b33f89b790}{%
@@ -636,63 +593,6 @@
       \field{title}{Deep Learning}
       \field{year}{2016}
     \endentry
-    \entry{haggag2019}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=d0d70fd0600db39dbda00aae3dd980cb}{%
-           family={Haggag},
-           familyi={H\bibinitperiod},
-           given={M.},
-           giveni={M\bibinitperiod}}}%
-        {{hash=dd375832898ab97e4f68ec932e08281d}{%
-           family={Abdelhay},
-           familyi={A\bibinitperiod},
-           given={S.},
-           giveni={S\bibinitperiod}}}%
-        {{hash=13db1a3e3f66f06a2cd5d400caa443d8}{%
-           family={Mecheter},
-           familyi={M\bibinitperiod},
-           given={A.},
-           giveni={A\bibinitperiod}}}%
-        {{hash=65984018b4747092b644affa47fc73b3}{%
-           family={Gowid},
-           familyi={G\bibinitperiod},
-           given={S.},
-           giveni={S\bibinitperiod}}}%
-        {{hash=c1cf8ef3725061cbed8e98c81c7f7b30}{%
-           family={Musharavati},
-           familyi={M\bibinitperiod},
-           given={F.},
-           giveni={F\bibinitperiod}}}%
-        {{hash=0ec27ebf07de5fedf47b7f7f5d017682}{%
-           family={Ghani},
-           familyi={G\bibinitperiod},
-           given={S.},
-           giveni={S\bibinitperiod}}}%
-      }
-      \strng{namehash}{0f98d66379236454d32b55a84db89d70}
-      \strng{fullhash}{d2b7de12603fdde0ed6f03c35b6c4b86}
-      \strng{fullhashraw}{d2b7de12603fdde0ed6f03c35b6c4b86}
-      \strng{bibnamehash}{0f98d66379236454d32b55a84db89d70}
-      \strng{authorbibnamehash}{0f98d66379236454d32b55a84db89d70}
-      \strng{authornamehash}{0f98d66379236454d32b55a84db89d70}
-      \strng{authorfullhash}{d2b7de12603fdde0ed6f03c35b6c4b86}
-      \strng{authorfullhashraw}{d2b7de12603fdde0ed6f03c35b6c4b86}
-      \field{sortinit}{H}
-      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Access}
-      \field{title}{An intelligent hybrid experimental-based deep learning algorithm for tomato-sorting controllers}
-      \field{volume}{7}
-      \field{year}{2019}
-      \field{pages}{106890\bibrangedash 106898}
-      \range{pages}{9}
-      \verb{doi}
-      \verb 10.1109/ACCESS.2019.2932730
-      \endverb
-    \endentry
     \entry{he2009}{article}{}{}
       \name{author}{2}{}{%
         {{hash=bb5eb80bb4dc903dbeef6eb15c0155e5}{%
@@ -960,58 +860,6 @@
       \field{year}{2015}
       \field{pages}{448\bibrangedash 456}
       \range{pages}{9}
-    \endentry
-    \entry{ireri2019}{article}{}{}
-      \name{author}{5}{}{%
-        {{hash=bc3898e051756da6e3561d0d4ab567ff}{%
-           family={Ireri},
-           familyi={I\bibinitperiod},
-           given={David},
-           giveni={D\bibinitperiod}}}%
-        {{hash=a6750ec42a9081967f3e69eb423b093a}{%
-           family={Belal},
-           familyi={B\bibinitperiod},
-           given={Eisa},
-           giveni={E\bibinitperiod}}}%
-        {{hash=abea42013ca0e8477b54537c2c1b4d9f}{%
-           family={Okinda},
-           familyi={O\bibinitperiod},
-           given={Cedric},
-           giveni={C\bibinitperiod}}}%
-        {{hash=1fff4705d67e9d3d4e657ced9733d2c7}{%
-           family={Makange},
-           familyi={M\bibinitperiod},
-           given={Nelson},
-           giveni={N\bibinitperiod}}}%
-        {{hash=1b5c3cbb31053c3edea533028f1f0efe}{%
-           family={Ji},
-           familyi={J\bibinitperiod},
-           given={Changying},
-           giveni={C\bibinitperiod}}}%
-      }
-      \strng{namehash}{3312c900c081d1f78ce67315f7be2754}
-      \strng{fullhash}{4b88c5ce7cb9a50983722a19f453592a}
-      \strng{fullhashraw}{4b88c5ce7cb9a50983722a19f453592a}
-      \strng{bibnamehash}{3312c900c081d1f78ce67315f7be2754}
-      \strng{authorbibnamehash}{3312c900c081d1f78ce67315f7be2754}
-      \strng{authornamehash}{3312c900c081d1f78ce67315f7be2754}
-      \strng{authorfullhash}{4b88c5ce7cb9a50983722a19f453592a}
-      \strng{authorfullhashraw}{4b88c5ce7cb9a50983722a19f453592a}
-      \field{sortinit}{I}
-      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Artificial Intelligence in Agriculture}
-      \field{title}{A computer vision system for defect discrimination and grading in tomatoes using machine learning and image processing}
-      \field{volume}{2}
-      \field{year}{2019}
-      \field{pages}{28\bibrangedash 37}
-      \range{pages}{10}
-      \verb{doi}
-      \verb 10.1016/j.aiia.2019.06.001
-      \endverb
     \endentry
     \entry{kamilaris2018}{article}{}{}
       \name{author}{2}{}{%

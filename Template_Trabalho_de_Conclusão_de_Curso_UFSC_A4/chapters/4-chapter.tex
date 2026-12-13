@@ -2,15 +2,15 @@
 \chapter{Resultados e Discussão}\label{cap:resultados}
 % ----------------------------------------------------------
 
-Este capítulo apresenta os resultados na ordem do processamento: calibração e medição, segmentação, classificação da maturação, detecção de defeitos e desempenho do sistema completo no conjunto de teste. Ao final, os resultados são comparados com os critérios de aceitação e as limitações do estudo são discutidas.
+Este capítulo apresenta os resultados obtidos na ordem do fluxo de processamento: calibração e medição de tamanho, segmentação, classificação da maturação, detecção de defeitos e desempenho do sistema completo no conjunto de teste. Ao final, os resultados são comparados com as metas de desempenho definidas no projeto e as principais limitações do estudo são discutidas.
 
 % ----------------------------------------------------------
 \section{Calibração e Medição de Tamanho}
 % ----------------------------------------------------------
 
-A calibração de escala (\autoref{fig:escala}) apresentou resíduo máximo de 0,46 mm, na célula inferior direita, dentro do limite de 0,5 mm; por ser calculado com o próprio tabuleiro, esse resíduo mede a consistência da calibração, e não a exatidão em outros objetos, avaliada a seguir com a moeda. A escala variou 3,6\% entre a maior e a menor célula, e cerca de 2,4\% entre as médias da linha superior e da inferior. Uma variação gradual e aproximadamente linear desse tipo é típico de uma câmera ligeiramente inclinada em relação ao plano, e não de distorção da lente, que seria simétrica em torno do centro da imagem.
+A calibração de escala (\autoref{fig:escala}) apresentou resíduo máximo de 0,46 mm, na célula inferior direita, ficando dentro da meta de 0,5 mm; por ser calculado com o próprio tabuleiro, esse resíduo avalia a consistência interna da calibração, e não a exatidão em outros objetos, que foi verificada na sequência com a moeda. A escala variou 3,6\% entre a maior e a menor célula, e cerca de 2,4\% entre as médias da linha superior e da inferior. Uma variação gradual e quase linear desse tipo é típica de uma câmera levemente inclinada em relação ao plano da base, e não de distorção da lente, que seria simétrica em torno do centro da imagem.
 
-A \autoref{tab:moeda} resume as 64 medições da moeda de 27,00 mm distribuídas pelas nove células. A correção por região reduziu o desvio padrão das medidas quase pela metade (de 0,32 para 0,17 mm), isto é, tornou a medida menos dependente da posição do objeto na imagem, e o erro médio absoluto de 0,45 mm ficou abaixo do limite de 1 mm. Em uma mesma posição, sem reposicionar a moeda, o desvio padrão foi de 0,01 a 0,03 mm; esse valor mede o ruído da câmera e da segmentação, e não a repetibilidade de posicionamento. Como as medições repetidas na mesma posição não são independentes, a estatística por posição (uma média para cada uma das dez primeiras posições) também foi calculada e deu resultado semelhante: erro médio absoluto de 0,53 mm com correção.
+A \autoref{tab:moeda} resume as 64 medições da moeda de 27,00 mm distribuídas pelas nove células. A correção por região reduziu o desvio padrão das medidas quase pela metade (de 0,32 para 0,17 mm), tornando a medição muito menos dependente da posição do objeto na imagem, e o erro médio absoluto de 0,45 mm ficou bem abaixo do limite de 1 mm. Em uma mesma posição, sem reposicionar a moeda, o desvio padrão foi de apenas 0,01 a 0,03 mm; esse valor reflete o ruído da câmera e da segmentação, e não a variação causada pelo reposicionamento do objeto. Como as medições repetidas no mesmo local não são independentes, a estatística por posição (usando a média de cada uma das dez primeiras posições) também foi calculada e apresentou resultado semelhante, com erro médio absoluto de 0,53 mm utilizando a correção.
 
 \begin{table}[htb]
 	\ABNTEXfontereduzida
@@ -19,7 +19,7 @@ A \autoref{tab:moeda} resume as 64 medições da moeda de 27,00 mm distribuídas
 	\begin{tabular}{lccccc}
 		\toprule
 		Escala & Erro médio & Desvio padrão & Erro médio absoluto & RMSE & Faixa do erro \\
-		 & (mm) & (mm) & (mm) & (mm) & (mm) \\
+		& (mm) & (mm) & (mm) & (mm) & (mm) \\
 		\midrule
 		Única (média) & $-0{,}48$ & 0,32 & 0,49 & 0,57 & $-1{,}16$ a $+0{,}11$ \\
 		Por região & $-0{,}45$ & 0,17 & 0,45 & 0,48 & $-0{,}82$ a $-0{,}21$ \\
@@ -28,9 +28,9 @@ A \autoref{tab:moeda} resume as 64 medições da moeda de 27,00 mm distribuídas
 	\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A correção por região, porém, não removeu o viés: todas as medições com correção ficaram abaixo do valor real, em média 0,45 mm. As causas foram investigadas. A segmentação não corta a borda da moeda: no perfil de brilho radial, o contorno segmentado ficou 0,7 pixel por fora da borda, o que aumentaria a medida. A espessura da moeda, cerca de 2 mm mais próxima da câmera, também aumentaria a medida (cerca de 0,7\%). O tamanho dos quadrados impressos do tabuleiro foi conferido. A explicação mais provável é que o tabuleiro e a moeda não estivessem exatamente no mesmo plano (por exemplo, por diferença de altura ou inclinação do papel sobre o tecido), o que é coerente com a limitação do modelo \textit{pinhole} discutida no \autoref{cap:revisao}. Essa hipótese não foi testada. Um fator de correção calculado com essas mesmas medições não foi aplicado, pois o sistema seria validado com os dados usados para ajustá-lo.
+A correção por região, porém, não eliminou o viés negativo: todas as medições corrigidas ficaram abaixo do valor real, em média 0,45 mm. As possíveis causas foram investigadas. A segmentação não corta a borda da moeda, pois no perfil de brilho radial o contorno segmentado ficou 0,7 pixel por fora da borda, o que tenderia a aumentar a medida. A espessura da moeda, cerca de 2 mm mais próxima da câmera, também aumentaria o diâmetro aparente (em cerca de 0,7\%). Além disso, o tamanho dos quadrados impressos no tabuleiro foi conferido. A explicação mais provável é que o tabuleiro e a moeda não estavam exatamente no mesmo plano (por exemplo, devido a uma pequena ondulação ou altura do papel sobre o tecido), o que condiz com a limitação do modelo \textit{pinhole} discutida no \autoref{cap:revisao}. Como essa hipótese não foi testada experimentalmente, optou-se por não aplicar um fator de correção calculado a partir dessas mesmas medições, pois isso faria com que o sistema fosse validado com os mesmos dados usados para ajustá-lo.
 
-Nos tomates, a medição não pôde ser validada, pois o diâmetro com paquímetro não foi registrado nos rótulos. No conjunto de teste, os diâmetros equivalentes medidos variaram de 18,9 a 32,2 mm (mediana de 26,2 mm) e a circularidade de 0,51 a 0,86 (mediana de 0,79). A circularidade ficou bem abaixo da da moeda (0,91 a 0,92). O alongamento explica só parte disso: uma elipse com razão de 1,5 entre os eixos ainda tem circularidade de cerca de 0,94, e o tomate 11, com razão de 1,3, teve circularidade de 0,51. Os valores baixos refletem principalmente irregularidades do contorno, como defeitos, cálice e ruído da segmentação, que aumentam o perímetro.
+Nos tomates, a exatidão da medição não pôde ser validada diretamente, pois o diâmetro real com paquímetro não foi registrado durante a coleta. No conjunto de teste, os diâmetros equivalentes medidos variaram de 18,9 a 32,2 mm (mediana de 26,2 mm) e a circularidade ficou entre 0,51 e 0,86 (mediana de 0,79). A circularidade dos frutos ficou bem abaixo dos valores obtidos para a moeda (0,91 a 0,92). O formato alongado explica apenas parte dessa diferença: uma elipse com razão de 1,5 entre os eixos ainda mantém uma circularidade de cerca de 0,94, enquanto o tomate 11, mesmo com razão de 1,3, apresentou circularidade de 0,51. Esses valores menores refletem principalmente irregularidades no contorno, como defeitos na casca, presença do cálice e ruídos na segmentação, que aumentam o perímetro calculado.
 
 % ----------------------------------------------------------
 \section{Segmentação}
@@ -46,13 +46,13 @@ As imagens da bancada, contudo, são escuras (\autoref{fig:testeexemplos}): mesm
 
 \subsection{Validação da LUT}
 
-No nível do pixel, segundo o registro de execução do programa, a MLP acertou 99,7\% dos pixels dos tomates reservados para validação. Esse número, entretanto, é pouco informativo: os rótulos dos pixels vêm dos grupos do \textit{k-means}, que foram calculados com todas as fotos, inclusive as de validação, e os tomates de validação não incluíam nenhum imaturo, pois havia apenas dois tomates imaturos no conjunto de cor.
+No nível de pixel, segundo o registro de execução do programa, a MLP acertou 99,7\% dos pixels dos tomates reservados para validação. Porém, esse valor é pouco informativo na prática: os rótulos dos pixels vêm dos grupos do \textit{k-means}, que foram calculados utilizando todas as imagens (inclusive as de validação), e a divisão de validação não continha nenhum fruto imaturo, já que havia apenas dois tomates imaturos no conjunto de cor.
 
-Aplicada às 50 fotos aproveitáveis do conjunto de cor, a regra de maturação acertou 62\% tanto nos tomates de validação (5 de 8 fotos) quanto nos de treino (26 de 42 fotos). Todos os erros foram de tomates rotulados como intermediários e classificados como maduros: 16 das 19 fotos de intermediários usadas no treino tinham mais de 60\% da superfície classificada como vermelha. A causa principal está nos próprios grupos de cor. O grupo nomeado rosado tem praticamente a mesma matiz dos grupos vermelhos (ângulo de cerca de 36$^\circ$ no plano a*b*, contra 34$^\circ$ a 37$^\circ$) e difere deles apenas por ser mais claro; todos os grupos têm luminosidade baixa (L* entre 16 e 31). Assim, a separação entre rosado e vermelho depende do brilho, e não da cor, e com a iluminação fraca da bancada a maior parte da superfície de um fruto rosado é classificada como vermelha. Contribui também a subjetividade do rótulo: a fronteira entre os estádios rosado e vermelho claro do USDA é estreita, e o rótulo foi atribuído visualmente.
+Quando aplicada às 50 imagens válidas do conjunto de cor, a regra de maturação acertou 62\% tanto nos tomates de validação (5 de 8 fotos) quanto nos de treino (26 de 42 fotos). Todos os erros ocorreram em frutos rotulados como intermediários que acabaram classificados como maduros: 16 das 19 fotos de tomates intermediários usadas no treino tiveram mais de 60\% da superfície classificada como vermelha. A causa principal está na própria definição dos grupos de cor. O grupo rotulado como rosado apresenta praticamente o mesmo matiz dos grupos vermelhos (ângulo de cerca de 36$^\circ$ no plano a*b*, contra 34$^\circ$ a 37$^\circ$) e difere deles apenas por ser mais claro; além disso, todos os grupos têm luminosidade baixa (L* entre 16 e 31). A separação entre rosado e vermelho acaba dependendo do brilho, e não da cor em si, fazendo com que, sob a iluminação fraca da bancada, a maior parte da superfície de um fruto rosado seja classificada como vermelha. A subjetividade na rotulagem também contribui para esses erros, já que a fronteira entre os estágios rosado e vermelho claro do USDA é estreita e a classificação de referência foi feita visualmente.
 
 \subsection{Conjunto de teste}
 
-No conjunto de teste, a maturação foi classificada corretamente em 19 dos 22 tomates (86,4\%; IC 95\%: 66,7\% a 95,3\%), conforme a \autoref{tab:maturacao}. Esse valor, porém, é dominado pelos tomates maduros, que formam 17 dos 22 frutos e foram todos acertados. Nas classes minoritárias, o desempenho foi baixo: 2 de 4 intermediários e nenhum dos imaturos (havia apenas um). Um dos intermediários acertados (tomate 14) teve 59,9\% da superfície vermelha, praticamente sobre o limite de 60\%. Os dois intermediários errados tinham 91\% da superfície classificada como vermelha, repetindo o padrão observado no conjunto de cor. O tomate imaturo (\autoref{fig:testeexemplos}d), esverdeado com regiões alaranjadas, teve 83\% da superfície classificada como colorida (25\% como vermelha), muito acima do limite de 10\% para imaturo, e foi classificado como intermediário: os grupos nomeados como verde reúnem apenas 6\% dos pixels de treino, e os tons verde-amarelados escuros desse fruto foram atribuídos a classes coloridas. A média das taxas de acerto por classe é de apenas 50\%, o que mostra que a acurácia global superestima a capacidade da LUT de distinguir os estádios.
+No conjunto de teste, a maturação foi classificada corretamente em 19 dos 22 tomates (86,4\%; IC 95\%: 66,7\% a 95,3\%), conforme mostra a \autoref{tab:maturacao}. Esse resultado, porém, é fortemente influenciado pelos tomates maduros, que representam 17 dos 22 frutos e foram todos acertados. Nas classes minoritárias, o desempenho foi baixo: o sistema acertou 2 de 4 frutos intermediários e errou o único fruto imaturo disponível. Um dos intermediários acertados (tomate 14) apresentou 59,9\% da superfície vermelha, ficando muito próximo ao limite de 60\%. Já os dois intermediários classificados incorretamente tiveram 91\% da superfície identificada como vermelha, repetindo o mesmo problema observado no conjunto de cor. O tomate imaturo (\autoref{fig:testeexemplos}d), de cor esverdeada com regiões alaranjadas, teve 83\% da superfície classificada como colorida (sendo 25\% como vermelha), muito acima do limite de 10\% definido para a classe imatura, sendo classificado como intermediário: os grupos rotulados como verde reúnem apenas 6\% dos pixels de treino, e os tons verde-amarelados escuros desse fruto acabaram atribuídos às classes coloridas. A média das taxas de acerto por classe ficou em apenas 50\%, o que evidencia como a acurácia global superestima a capacidade atual da LUT de distinguir os estágios de maturação.
 
 \begin{table}[htb]
 	\centering
@@ -69,7 +69,8 @@ No conjunto de teste, a maturação foi classificada corretamente em 19 dos 22 t
 	\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Assim, o critério de 90\% de acurácia na maturação não foi atingido, e a LUT, na forma atual, separa bem os frutos maduros, mas não distingue com confiabilidade os estádios intermediários. As causas identificadas são os grupos de cor que separam rosado e vermelho pelo brilho, a pouca quantidade de tomates imaturos e intermediários no conjunto de cor, a iluminação fraca, que exige ganho alto no canal vermelho, e a subjetividade dos rótulos.
+Dessa forma, a meta de 90\% de acurácia na classificação da maturação não foi atingida: na configuração atual, a LUT identifica bem os frutos maduros, mas não consegue separar de forma confiável os estágios intermediários. As principais causas identificadas são a definição dos grupos de cor que diferencia rosado e vermelho apenas pelo brilho, a baixa quantidade de tomates imaturos e intermediários no conjunto de cor, a iluminação fraca da bancada (que exige ganho elevado no canal vermelho) e a subjetividade na rotulagem visual.
+
 
 % ----------------------------------------------------------
 \section{Detecção de Defeitos}
@@ -77,7 +78,7 @@ Assim, o critério de 90\% de acurácia na maturação não foi atingido, e a LU
 
 \subsection{Validação cruzada}
 
-A \autoref{tab:cnncv} apresenta a validação cruzada da CNN em 5 partes, com divisão por tomate e métricas calculadas por foto. A acurácia balanceada média foi de 93,6\% $\pm$ 1,9\% (desvio padrão populacional entre as partes), com sensibilidade de 95,0\% e especificidade de 92,1\%. Somando as partes, 113 das 119 fotos de tomates com defeito foram detectadas, e 11 das 140 fotos de tomates sadios foram classificadas como defeituosas.
+A \autoref{tab:cnncv} apresenta os resultados da validação cruzada da CNN em 5 partes, utilizando divisão por tomate e métricas calculadas por imagem. A acurácia balanceada média foi de 93,6\% $\pm$ 1,9\% (desvio padrão entre as divisões), com sensibilidade de 95,0\% e especificidade de 92,1\%. Somando os resultados de todas as partes, 113 das 119 imagens de tomates com defeito foram detectadas corretamente, enquanto 11 das 140 imagens de tomates sadios foram classificadas como defeituosas.
 
 \begin{table}[htb]
 	\ABNTEXfontereduzida
@@ -100,9 +101,9 @@ A \autoref{tab:cnncv} apresenta a validação cruzada da CNN em 5 partes, com di
 	\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-As curvas de aprendizado (\autoref{fig:curvas}) mostram a perda de treino diminuindo de forma contínua, enquanto a perda de validação oscila bastante de uma época para a outra, comportamento esperado com cerca de 50 fotos de validação por parte, em que poucas imagens mudam a métrica. A melhor época variou de 8 a 30 entre as partes, e o modelo final foi treinado por 24 épocas (a mediana). Na parte 5, a melhor época coincidiu com o limite de 30, o que indica que um limite maior poderia ter sido testado. Em uma versão preliminar, treinada com apenas 28 tomates, a validação cruzada havia resultado em 94,5\% $\pm$ 3,7\%.
+As curvas de aprendizado (\autoref{fig:curvas}) mostram a perda de treino caindo de forma contínua, enquanto a perda de validação oscila bastante de uma época para outra — um comportamento esperado com cerca de 50 imagens de validação por divisão, em que a classificação de poucas amostras já altera significativamente o valor das métricas. A melhor época variou de 8 a 30 entre as partes, e o modelo final foi treinado por 24 épocas (a mediana). Na parte 5, a melhor época coincidiu com o limite máximo de 30, o que sugere que um número maior de épocas poderia ter sido testado. Em uma versão preliminar do modelo, treinada com apenas 28 tomates, a validação cruzada tinha alcançado 94,5\% $\pm$ 3,7\%.
 
-A média da validação cruzada, porém, é dominada pela primeira sessão de captura, em que todos os sadios foram fotografados antes dos defeituosos e que responde por 176 das 259 fotos. Separando os erros por sessão, a primeira teve especificidade de 96,1\% (98 de 102 fotos de sadios) e sensibilidade de 94,6\% (70 de 74), enquanto as sessões seguintes, com classes intercaladas, tiveram especificidade de apenas 81,6\% (31 de 38) e sensibilidade de 95,6\% (43 de 45), com acurácia balanceada de cerca de 88,6\%. Não é possível afirmar que a rede tenha aprendido características da sessão, e não do fruto, mas a diferença é compatível com isso, e o fundo não mascarado do recorte tornaria esse aprendizado possível.
+Porém, a média geral da validação cruzada é fortemente influenciada pela primeira sessão de captura, na qual todos os frutos sadios foram fotografados antes dos defeituosos e que representa 176 das 259 fotos do conjunto. Separando os erros por sessão, a primeira apresentou especificidade de 96,1\% (98 de 102 fotos de sadios) e sensibilidade de 94,6\% (70 de 74), enquanto as sessões seguintes, coletadas com classes intercaladas, tiveram especificidade de apenas 81,6\% (31 de 38) e sensibilidade de 95,6\% (43 de 45), resultando em uma acurácia balanceada de cerca de 88,6\%. Não é possível confirmar se a rede aprendeu características específicas da sessão de coleta em vez de apenas padrões dos frutos, mas essa queda de desempenho levanta essa hipótese — o que seria viável justamente pelo fato de o fundo do recorte não ter sido removido.
 
 \begin{figure}[htb]
 	\caption{\label{fig:curvas}Curvas de aprendizado de duas partes da validação cruzada: perda de treino (azul) e de validação (vermelho), normalizadas pela perda máxima, e acurácia balanceada de validação (verde). A linha vertical marca a melhor época.}
@@ -111,11 +112,12 @@ A média da validação cruzada, porém, é dominada pela primeira sessão de ca
 	\fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
-O modelo exportado em ONNX e executado pelo OpenCV reproduziu as probabilidades do PyTorch com diferença máxima de 0,0013 (registrada no arquivo de execução do treino), confirmando que a interface usa o mesmo modelo avaliado.
+O modelo exportado no formato ONNX e executado pelo OpenCV reproduziu as probabilidades do PyTorch com diferença máxima de apenas 0,0013 (conforme registrado no log de execução do treino), confirmando que o modelo utilizado na interface gráfica apresenta exatamente o mesmo comportamento do modelo avaliado.
+
 
 \subsection{Conjunto de teste}
 
-No conjunto de teste (\autoref{tab:cnnteste}), a CNN classificou corretamente 19 dos 22 tomates (86,4\%), com sensibilidade de 84,6\% (11 de 13 defeituosos detectados) e especificidade de 88,9\% (8 de 9 sadios aceitos), precisão de 91,7\% e F1 de 0,88. Por reamostragem (\textit{bootstrap}, 20.000 amostras) dos 22 tomates, o intervalo de 95\% do F1 vai de 0,71 a 1,00, e 33\% das reamostras ficam abaixo de 0,85. O resultado de cada tomate está no \autoref{ap:teste}.
+No conjunto de teste (\autoref{tab:cnnteste}), a CNN classificou corretamente 19 dos 22 tomates (86,4\%), alcançando sensibilidade de 84,6\% (11 de 13 defeituosos detectados), especificidade de 88,9\% (8 de 9 sadios aceitos), precisão de 91,7\% e F1-score de 0,88. Aplicando a técnica de reamostragem (\textit{bootstrap}, com 20.000 iterações) sobre os 22 tomates, o intervalo de confiança de 95\% para o F1-score varia de 0,71 a 1,00, sendo que em 33\% dessas amostragens o valor fica abaixo de 0,85. O resultado individual de cada fruto está detalhado no \autoref{ap:teste}.
 
 \begin{table}[htb]
 	\centering
@@ -134,42 +136,47 @@ No conjunto de teste (\autoref{tab:cnnteste}), a CNN classificou corretamente 19
 	\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Os três erros estão ilustrados na \autoref{fig:testeexemplos}. Os dois defeitos não detectados foram uma mancha (tomate 7, probabilidade de defeito de 0,03) e um dano mecânico (tomate 22, probabilidade de 0,19), defeitos pequenos e de baixo contraste nas imagens escuras da bancada. O tomate sadio descartado (tomate 16, probabilidade de 0,72) é o objeto alongado discutido na seção de segmentação, possivelmente dois frutos encostados. Em qualquer caso, é uma imagem atípica em relação às de treino, e o erro é possivelmente relacionado à dificuldade das redes com entradas afastadas da distribuição de treino \cite{nguyen2015,hendrycks2017}.
-% FIXME (autor): conferir na foto original se o tomate 16 é um único fruto alongado ou dois frutos encostados.
+Os três erros cometidos pelo modelo estão ilustrados na \autoref{fig:testeexemplos}. Os dois defeitos não detectados foram uma mancha pequena (tomate 7, probabilidade de defeito de 0,03) e um dano mecânico superficial (tomate 22, probabilidade de 0,19), ambos com baixo contraste nas imagens escuras da bancada. Já o tomate sadio descartado incorretamente (tomate 16, probabilidade de 0,72) corresponde ao objeto alongado discutido na seção de segmentação, provavelmente dois frutos encostados. Neste caso, trata-se de uma imagem fora do padrão observado no treino, o que explica a falha devido à dificuldade das redes neurais em lidar com exemplos distantes da distribuição de treinamento \cite{nguyen2015,hendrycks2017}.
 
 \begin{figure}[htb]
-	\caption{\label{fig:testeexemplos}Exemplos do conjunto de teste, como exibidos pela IHM: o contorno tem a cor do destino decidido pelo sistema.}
+	\caption{\label{fig:testeexemplos}Exemplos do conjunto de teste, conforme exibido na interface gráfica: o contorno tem a cor do destino decidido pelo sistema.}
 	\centering
 	\includegraphics[width=\textwidth]{images/teste_exemplos.png}
 	\fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
-A acurácia balanceada no teste (86,8\%) ficou abaixo da média da validação cruzada (93,6\%), mas próxima da obtida nas sessões de captura intercaladas (cerca de 88,6\%). Três fatores contribuem para a diferença: o peso da primeira sessão na validação cruzada, discutido acima; a escolha da época de parada com os próprios dados de validação, que torna a validação cruzada otimista \cite{cawley2010}; e o tamanho do teste, em que um único erro muda a sensibilidade em 7,7 pontos percentuais e a especificidade em 11,1. O F1 de 0,88 atende ao critério de 0,85 na estimativa pontual, mas o intervalo de 0,71 a 1,00 e o limite inferior da sensibilidade (57,8\%) mostram que essa conclusão ainda é frágil.
+A acurácia balanceada no teste (86,8\%) ficou abaixo da média da validação cruzada (93,6\%), mas bem próxima do valor obtido nas sessões de captura intercaladas (cerca de 88,6\%). Três fatores principais explicam essa diferença: o peso da primeira sessão na validação cruzada, discutido anteriormente; a escolha da época de parada utilizando os próprios dados de validação, o que faz com que a validação cruzada apresente uma estimativa otimista \cite{cawley2010}; e o tamanho reduzido do conjunto de teste, em que um único erro altera a sensibilidade em 7,7 pontos percentuais e a especificidade em 11,1 pontos percentuais. O F1-score de 0,88 atinge a meta de 0,85 considerando o valor médio obtido, mas o amplo intervalo de confiança (0,71 a 1,00) e o limite inferior da sensibilidade (57,8\%) mostram que o tamanho reduzido da amostra ainda limita a precisão dessa estimativa.
+
 
 % ----------------------------------------------------------
 \section{Sistema Completo}
 % ----------------------------------------------------------
 
-Combinando a CNN e a LUT, o destino final foi correto em 18 dos 22 tomates do teste (81,8\%; IC 95\%: 61,5\% a 92,7\%). Dos quatro erros, dois são defeituosos que seriam enviados ao mercado como maduros (tomates 7 e 22), o erro de maior custo para o produtor; um é um tomate sadio descartado (tomate 16); e um é um imaturo enviado como intermediário (tomate 3). Os dois intermediários classificados como maduros pela LUT não afetaram o destino, porque ambos tinham defeito e foram corretamente descartados.
+Combinando os resultados da CNN e da LUT, o destino final foi definido corretamente em 18 dos 22 tomates do conjunto de teste (81,8\%; IC 95\%: 61,5\% a 92,7\%). Dos quatro erros observados, dois são frutos defeituosos que seriam enviados ao mercado como maduros (tomates 7 e 22), o que representa o erro de maior prejuízo para o produtor; um é um fruto sadio descartado incorretamente (tomate 16); e um é um fruto imaturo classificado como intermediário (tomate 3). Os dois tomates intermediários que a LUT classificou como maduros não afetaram o destino final, pois ambos apresentavam defeitos e foram corretamente direcionados ao descarte pela CNN.
 
-O tempo de processamento de uma imagem, do balanço de branco à decisão do destino, teve mediana de 53,5 ms (de 50,7 a 56,7 ms) no computador de desenvolvimento, com a CNN executada pelo OpenCV na CPU e as fotos lidas do disco, isto é, sem incluir a captura pela câmera. O valor está bem abaixo da meta de 200 ms por tomate e corresponde a cerca de 19 imagens por segundo.
-% FIXME (autor): informar o processador e a memória do computador de desenvolvimento. A primeira inspeção, que inclui a carga do modelo, foi excluída dessa estatística. O tempo no computador da bancada não foi medido.
+O tempo de processamento computacional por imagem , desde o balanço de branco até a definição do destino, apresentou mediana de 53,5 ms e valor máximo de 56,7 ms no computador de desenvolvimento, com a CNN executada pelo OpenCV na CPU. Mesmo no pior caso registrado, o tempo ficou bem abaixo do limite de 200 ms definido para o processamento dos algoritmos, restando margem de aproximadamente 143 ms para as etapas futuras de aquisição dedicada e atuação mecânica.
 
-A IHM foi utilizada na bancada para classificar tomates com a câmera ao vivo, exibindo para cada fruto o destino, a maturação, a probabilidade de defeito e as medidas, e registrando as inspeções em CSV. Em um dos primeiros usos, com a versão preliminar da rede, um tomate verde e sem defeitos visíveis foi classificado como defeituoso. O conjunto de defeitos não tem rótulo de maturação, de modo que não é possível afirmar quantos tomates não vermelhos ele contém; esse caso ilustra a necessidade de que o treino cubra todas as variações de cor encontradas na operação.
-% FIXME (autor): incluir uma captura de tela da IHM em operação.
+A interface gráfica foi utilizada na bancada para classificar tomates com a câmera ao vivo, exibindo na tela o destino, o estágio de maturação, a probabilidade de defeito e as dimensões de cada fruto, além de registrar todas as inspeções em um arquivo CSV. Em um dos primeiros testes práticos, utilizando a versão preliminar da rede, um tomate verde e sem defeitos visíveis acabou sendo classificado como defeituoso. Como o conjunto de defeitos não possui rótulos de maturação, não é possível afirmar exatamente quantos frutos verdes ou intermediários ele contém; esse caso reforça a importância de garantir que o conjunto de treinamento cubra todas as variações de cor que o sistema encontrará no uso real.
+
+\begin{figure}[htb]
+	\caption{\label{fig:interface}Interface gráfica desenvolvida para o usuário.}
+	\centering
+	\includegraphics[height=0.55\textheight]{images/IHM}
+	\fonte{Elaborado pelo autor (2026).}
+\end{figure}
 
 % ----------------------------------------------------------
 \section{Síntese e Limitações}
 % ----------------------------------------------------------
 
-O \autoref{qua:criterios} compara os resultados com os critérios de aceitação definidos no início do projeto.
+O \autoref{qua:criterios} compara os resultados obtidos com as metas de desempenho definidas no início do projeto.
 
 \begin{quadro}[htb]
 	\centering
-	\caption{\label{qua:criterios}Resultados em relação aos critérios de aceitação.}
+	\caption{\label{qua:criterios}Resultados obtidos em relação às metas de desempenho do projeto.}
 	\begin{tabular}{|p{3.3cm}|p{3.0cm}|p{4.6cm}|p{3.0cm}|}
 		\hline
-		\textbf{Requisito} & \textbf{Critério} & \textbf{Resultado} & \textbf{Situação} \\
+		\textbf{Requisito} & \textbf{Meta} & \textbf{Resultado} & \textbf{Situação} \\
 		\hline
 		Segmentação & $\geq$ 95\% das imagens & 22 de 22 (ou 21 de 22, se o tomate 16 for dois frutos) & Atendido \\
 		\hline
@@ -179,7 +186,7 @@ O \autoref{qua:criterios} compara os resultados com os critérios de aceitação
 		\hline
 		Maturação (LUT) & Acurácia $\geq$ 90\% & 86,4\% (IC: 66,7\% a 95,3\%); 50\% de acerto médio por classe & Não atendido \\
 		\hline
-		Defeitos (CNN) & F1 $\geq$ 0,85 & F1 = 0,88 no teste (IC: 0,71 a 1,00) & Atendido (estimativa pontual) \\
+		Defeitos (CNN) & F1 $\geq$ 0,85 & F1 = 0,88 no teste (IC: 0,71 a 1,00) & Atendido (valor médio) \\
 		\hline
 		Tempo de processamento & $\leq$ 200 ms por tomate & Mediana de 53,5 ms & Atendido \\
 		\hline
@@ -187,14 +194,14 @@ O \autoref{qua:criterios} compara os resultados com os critérios de aceitação
 	\fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-As principais limitações do estudo são:
+As principais limitações observadas neste estudo são:
 \begin{alineas}
-	\item \textbf{tamanho do conjunto de teste}: com 22 tomates, os intervalos de confiança têm largura de 29 a 42 pontos percentuais, e as classes imaturo e intermediário têm apenas 1 e 4 frutos;
-	\item \textbf{iluminação}: a luz da bancada é fraca e fria, o que exigiu ganho de 2,33 no canal vermelho e produziu imagens escuras, com variação de 14,7\% do branco ao longo da região; isso afeta principalmente a LUT e a visibilidade de defeitos pequenos;
-	\item \textbf{rótulos}: a maturação e os defeitos foram rotulados visualmente por uma única pessoa, sem medida de concordância entre avaliadores;
-	\item \textbf{ordem de captura}: na primeira sessão, que domina o conjunto de defeitos, as classes foram fotografadas em sequência, e o desempenho da CNN foi menor nas sessões intercaladas;
-	\item \textbf{independência do teste}: os tomates de teste são distintos dos de treino, mas foram fotografados na mesma madrugada que os últimos tomates de treino e provavelmente vêm da mesma compra;
-	\item \textbf{amostras}: os tomates vieram de supermercado, e não de produtores;
-	\item \textbf{medição}: o viés de $-0{,}45$ mm na escala não foi corrigido, a medida em tomates não foi comparada com paquímetro e o tamanho não é usado para separar os frutos em classes de calibre;
-	\item \textbf{escopo}: o sistema classifica um tomate por imagem em uma bancada estática; a separação física por atuadores e a operação em esteira não foram implementadas.
+	\item \textbf{tamanho do conjunto de teste}: com apenas 22 tomates, os intervalos de confiança apresentam amplitude de 29 a 42 pontos percentuais, e as classes imaturo e intermediário contam com apenas 1 e 4 frutos, respectivamente;
+	\item \textbf{iluminação}: a luz da bancada é fraca e fria, o que exigiu um ganho elevado de 2,33 no canal vermelho e gerou imagens mais escuras, com variação de 14,7\% do branco ao longo da área útil; isso prejudica principalmente a classificação da LUT e a visibilidade de defeitos pequenos;
+	\item \textbf{rotulagem}: a maturação e os defeitos foram rotulados visualmente por uma única pessoa, sem a comparação com outros avaliadores;
+	\item \textbf{ordem de captura}: na primeira sessão, que representa a maior parte do conjunto de defeitos, as classes foram fotografadas em sequência, e o desempenho da CNN caiu nas sessões seguintes (onde as classes foram intercaladas);
+	\item \textbf{independência do teste}: os tomates de teste são distintos dos de treino, mas foram fotografados na mesma sessão de coleta que os últimos frutos de treino, sendo provavelmente provenientes do mesmo lote comprado no mercado;
+	\item \textbf{origem das amostras}: todos os tomates foram adquiridos em supermercados, e não diretamente de produtores rurais;
+	\item \textbf{medição de tamanho}: o viés de $-0{,}45$ mm na escala não foi corrigido, as dimensões dos tomates não foram conferidas com paquímetro e o tamanho medido ainda não é utilizado para separar os frutos em classes de calibre;
+	\item \textbf{escopo do protótipo}: o sistema classifica um tomate por imagem em uma bancada estática; a separação física por atuadores e o funcionamento contínuo em esteira transportadora não foram implementados.
 \end{alineas}

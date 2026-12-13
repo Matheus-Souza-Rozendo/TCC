@@ -45,7 +45,7 @@ Sem diâmetro de paquímetro nos rótulos, o tamanho não tem referência para e
 |---|---|---|---|
 | Diâmetro equivalente (mm) | 18.87 | 26.24 | 32.16 |
 | Circularidade | 0.51 | 0.79 | 0.86 |
-| Tempo por foto (ms) | 50.65 | 53.51 | 56.67 |
+| Tempo por foto (ms) | 92.32 | 94.91 | 115.41 |
 
 Fotos com objetos extras segmentados: 0.
 O tempo é deste computador (inclui balanço de branco, segmentação, LUT e CNN).
